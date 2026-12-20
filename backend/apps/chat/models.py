@@ -5,7 +5,6 @@ from pathlib import Path
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
 from django.db import models
-from django.utils.functional import LazyObject
 
 from apps.workspaces.models import Workspace
 
@@ -125,12 +124,9 @@ class Reaction(models.Model):
         constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uniq_reaction")]
 
 
-class _PrivateStorage(LazyObject):
-    def _setup(self):
-        self._wrapped = FileSystemStorage(location=settings.PRIVATE_MEDIA_ROOT, base_url=None)
-
-
-private_storage = _PrivateStorage()
+def private_storage():
+    # Passed to the field as a function, so migrations record its name and not this machine's folder.
+    return FileSystemStorage(location=settings.PRIVATE_MEDIA_ROOT, base_url=None)
 
 
 def _upload_path(instance, filename):
