@@ -4,6 +4,8 @@
 
 > "Konvo" is a working name. The product name is a single setting (`PRODUCT_NAME` / `VITE_PRODUCT_NAME`).
 
+**Not open source.** You're welcome to read the code here. Cloning, running, reusing or remaking Konvo or its design needs written permission: see [LICENSE](LICENSE).
+
 | Direct messages (light) | Direct messages (dark) |
 |---|---|
 | ![DM with quoted reply and read ticks](docs/screenshots/dm-light.png) | ![DM in dark mode with reply suggestions](docs/screenshots/dm-dark.png) |
@@ -179,3 +181,7 @@ Passkeys are tied to a domain. `WEBAUTHN_RP_ID` defaults to the host of `APP_URL
 ## Roadmap
 
 See [docs/ROADMAP.md](docs/ROADMAP.md). Next up: voice/video calls and mobile push.
+
+## License
+
+Copyright (c) 2026 Suswin Palanisamy. All rights reserved. The setup steps above are for people who have permission to run Konvo. To ask for it, see [LICENSE](LICENSE).
