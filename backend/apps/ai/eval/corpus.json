@@ -1,0 +1,38 @@
+{
+  "messages": [
+    {"id": "price", "channel": "general", "text": "Decision from the leadership sync: the Pro plan will cost ₹499 per seat per month starting in March."},
+    {"id": "lunch", "channel": "general", "text": "Team lunch on Thursday is at the usual place near the office, please add your name to the sheet."},
+    {"id": "outage", "channel": "engineering", "text": "Postmortem: the 40 minute downtime on Tuesday came from an expired TLS certificate on the websocket proxy."},
+    {"id": "redis", "channel": "engineering", "text": "I'm moving presence tracking from the database to Redis so we stop writing a row on every heartbeat."},
+    {"id": "hire", "channel": "engineering", "text": "We've offered the senior backend role to the candidate from Pune, she has until next Friday to reply."},
+    {"id": "diwali", "channel": "general", "text": "Reminder that the office stays closed from the 10th to the 13th for Diwali, no on-call rota that week."},
+    {"id": "design", "channel": "design", "text": "New onboarding flow goes down from five screens to three: name, workspace, invite people."},
+    {"id": "colour", "channel": "design", "text": "We're dropping the purple gradient and using a single teal accent so it reads as calm and professional."},
+    {"id": "refund", "channel": "support", "text": "Customers who cancel within fourteen days get their money back with no questions asked, finance approved it."},
+    {"id": "acme", "channel": "support", "text": "Acme Corp is unhappy about slow search; they've threatened to leave unless we fix it before renewal in April."},
+    {"id": "sso", "channel": "support", "text": "Three prospects asked about single sign-on with Okta. It's the most requested missing feature this quarter."},
+    {"id": "backup", "channel": "engineering", "text": "Nightly database snapshots are kept for thirty days and copied to a second region at 2am."},
+    {"id": "mobile", "channel": "engineering", "text": "The Android build is blocked on the signing keystore; Kofi will recover it from the old laptop."},
+    {"id": "offsite", "channel": "general", "text": "Annual offsite is booked in Goa for the last weekend of November, flights are being arranged by Sara."},
+    {"id": "gdpr", "channel": "support", "text": "A user in Germany asked us to erase their account and exports. Legal says we have one month to comply."},
+    {"id": "latency", "channel": "engineering", "text": "p95 message send latency dropped from 480ms to 120ms after adding the composite index on conversation and id."},
+    {"id": "standup", "channel": "general", "text": "Daily standup moves to 10:30 so the Bengaluru and Berlin teams overlap."},
+    {"id": "budget", "channel": "general", "text": "Cloud spend is up 30% this month, mostly from the staging cluster nobody shut down."},
+    {"id": "docs", "channel": "design", "text": "The help centre needs screenshots in dark mode too, Lena will export a new set on Monday."},
+    {"id": "pentest", "channel": "engineering", "text": "The external security audit found two medium issues, both about rate limits on the login endpoint. Fix is merged."}
+  ],
+  "questions": [
+    {"q": "What did we decide about pricing?", "expect": "price", "kind": "paraphrase"},
+    {"q": "Why was the site down on Tuesday?", "expect": "outage", "kind": "paraphrase"},
+    {"q": "When are we off for the holidays?", "expect": "diwali", "kind": "paraphrase"},
+    {"q": "Which customer might churn?", "expect": "acme", "kind": "paraphrase"},
+    {"q": "What's our money-back policy?", "expect": "refund", "kind": "paraphrase"},
+    {"q": "Are we hiring anyone?", "expect": "hire", "kind": "paraphrase"},
+    {"q": "How fast did sending messages get?", "expect": "latency", "kind": "paraphrase"},
+    {"q": "What did the security review find?", "expect": "pentest", "kind": "paraphrase"},
+    {"q": "Who is handling offsite flights?", "expect": "offsite", "kind": "keyword"},
+    {"q": "What time is standup?", "expect": "standup", "kind": "keyword"},
+    {"q": "What is blocking the Android build?", "expect": "mobile", "kind": "keyword"},
+    {"q": "Which feature is requested most? Okta single sign-on", "expect": "sso", "kind": "keyword"}
+  ]
+}

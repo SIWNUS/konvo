@@ -1,0 +1,3 @@
+{{ inviter }} invited you to join {{ workspace }} on {{ product }}.
+
+Sign in with this email address to accept: {{ app_url }}

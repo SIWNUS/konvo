@@ -1,0 +1,107 @@
+# Local, production-shaped stack: Postgres, Redis, Mailpit (catches emails),
+# the Django backend and the web app behind nginx.
+# Start it with run.cmd (Windows), which also seeds demo data and cleans up afterwards.
+#   App: http://localhost:8080   Emails: http://localhost:8025
+name: konvo   # fixed, so renaming or moving the folder never leaves a second set of containers behind
+
+services:
+  db:
+    image: pgvector/pgvector:pg17          # Postgres 17 with the pgvector extension (semantic search)
+    environment:
+      POSTGRES_DB: konvo
+      POSTGRES_USER: konvo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-konvo-local-only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U konvo"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    tmpfs: [/data]                         # otherwise every new container leaves an anonymous volume
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025"]
+
+  backend:
+    image: konvo-backend
+    build:
+      context: ./backend
+      labels: { com.konvo.project: konvo }  # lets run.cmd prune only this project's old images
+    init: true
+    environment:
+      DEBUG: "0"
+      SECURE_SSL_REDIRECT: "0"          # TLS is added by the host in production
+      SECRET_KEY: ${SECRET_KEY:-local-compose-secret-change-me}
+      DATABASE_URL: postgres://konvo:${POSTGRES_PASSWORD:-konvo-local-only}@db:5432/konvo
+      REDIS_URL: redis://redis:6379/0
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      CORS_ALLOWED_ORIGINS: http://localhost:8080,capacitor://localhost,https://localhost
+      CSRF_TRUSTED_ORIGINS: http://localhost:8080
+      APP_URL: http://localhost:8080
+      DEPLOY_MODE: ${DEPLOY_MODE:-saas}
+      BOOTSTRAP_ADMINS: ${BOOTSTRAP_ADMINS:-}
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      EMAIL_USE_TLS: "0"
+      DEFAULT_FROM_EMAIL: Konvo <no-reply@konvo.local>
+      DEMO_MODE: ${DEMO_MODE:-0}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_EMBED_MODEL: ${AI_EMBED_MODEL:-}
+      AI_PLATFORM_DAILY_CALLS: ${AI_PLATFORM_DAILY_CALLS:-60}
+      AI_KEY_ENCRYPTION_KEY: ${AI_KEY_ENCRYPTION_KEY:-}
+    volumes: [media:/data/private_media]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s                    # first start runs the migrations
+
+  # Indexes new and edited messages for semantic search. Safe to stop: Ask falls back to keywords.
+  worker:
+    image: konvo-backend                   # same image as backend, built once
+    pull_policy: never
+    init: true
+    command: python manage.py embed_pending --loop --interval 20
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY:-local-compose-secret-change-me}
+      DATABASE_URL: postgres://konvo:${POSTGRES_PASSWORD:-konvo-local-only}@db:5432/konvo
+      REDIS_URL: redis://redis:6379/0
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      APP_URL: http://localhost:8080
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_EMBED_MODEL: ${AI_EMBED_MODEL:-}
+      AI_PLATFORM_DAILY_EMBEDS: ${AI_PLATFORM_DAILY_EMBEDS:-1500}
+      AI_KEY_ENCRYPTION_KEY: ${AI_KEY_ENCRYPTION_KEY:-}
+    depends_on:
+      backend: { condition: service_healthy }
+
+  web:
+    image: konvo-web
+    build:
+      context: ./web
+      labels: { com.konvo.project: konvo }
+    ports: ["127.0.0.1:8080:80"]           # this computer only: demo logins need no password
+    depends_on:
+      backend: { condition: service_healthy, restart: true }
+
+volumes:
+  pgdata:
+  media:

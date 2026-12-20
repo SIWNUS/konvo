@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource/familjen-grotesk/500.css";
+@import "@fontsource/familjen-grotesk/600.css";
+@import "@fontsource/familjen-grotesk/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Konvo tokens. Teal is the brand and every "do this" colour.
+   Marigold is reserved for things that need *you*: mentions, unread markers. */
+:root {
+  --paper: #f3f6f4;
+  --surface: #ffffff;
+  --sunk: #eaefec;
+  --line: #d9e1dd;
+  --ink: #14211f;
+  --muted: #5d6d68;
+  --faint: #8d9b97;
+  --teal: #0b5f59;
+  --teal-strong: #084843;
+  --teal-wash: #dff0eb;
+  --mine: #d9efe8;
+  --marigold: #c98208;
+  --marigold-fill: #e9a21b;
+  --marigold-wash: #fdf1d6;
+  --danger: #b93a26;
+  --rail: #0d2b28;
+}
+.dark {
+  --paper: #0d1412;
+  --surface: #131c1a;
+  --sunk: #0a100f;
+  --line: #22302d;
+  --ink: #e2ebe8;
+  --muted: #95a6a1;
+  --faint: #66776f;
+  --teal: #4db6a8;
+  --teal-strong: #6fcabd;
+  --teal-wash: #16302c;
+  --mine: #173a35;
+  --marigold: #f0b43c;
+  --marigold-fill: #e9a21b;
+  --marigold-wash: #33290f;
+  --danger: #ef7b66;
+  --rail: #08100f;
+}
+
+@theme inline {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Familjen Grotesk", "Onest Variable", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
+  --color-teal-wash: var(--teal-wash);
+  --color-mine: var(--mine);
+  --color-marigold: var(--marigold);
+  --color-marigold-fill: var(--marigold-fill);
+  --color-marigold-wash: var(--marigold-wash);
+  --color-danger: var(--danger);
+  --color-rail: var(--rail);
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+* { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--teal-wash); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* The memo slip: AI output looks like a torn-off carbon copy, with its sources attached. */
+.memo {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding-top: 10px;
+}
+.memo::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -6px; height: 7px;
+  background:
+    radial-gradient(circle at 5px 0, transparent 4px, var(--surface) 4.5px) 0 0 / 10px 7px repeat-x;
+  filter: drop-shadow(0 -1px 0 var(--line));
+}
+
+@keyframes flash { from { background: var(--marigold-wash); } to { background: transparent; } }
+.flash { animation: flash 1.6s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,11 @@
+New sign-in to your {{ product }} account
+
+Device:         {{ device }}
+Signed in with: {{ method }}
+Address:        {{ ip }}
+Time:           {{ when }}
+
+If this was you, nothing to do. If it wasn't, open your security page, sign that device out, and sign out everywhere else:
+{{ security_url }}
+
+You can turn these emails off under Account and security.
