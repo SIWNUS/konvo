@@ -184,4 +184,4 @@ See [docs/ROADMAP.md](docs/ROADMAP.md). Next up: voice/video calls and mobile pu
 
 ## License
 
-Copyright (c) 2026 Suswin Palanisamy. All rights reserved. The setup steps above are for people evaluating my work for hiring and anyone else with permission to run Konvo. To ask for permission, see [LICENSE](LICENSE).
+Copyright (c) 2026 Suswin Palaniswamy. All rights reserved. The setup steps above are for people evaluating my work for hiring and anyone else with permission to run Konvo. To ask for permission, see [LICENSE](LICENSE).
