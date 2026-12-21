@@ -121,13 +121,14 @@ run.cmd reset    :: also delete the database, uploads and Konvo images
 run.cmd status   :: or: run.cmd logs
 ```
 
-To set AI keys or other options for the Docker stack, put them in a `.env` file next to `docker-compose.yml` (`backend/.env` is only for the no-Docker setup, and Windows environment variables don't reach Docker inside WSL).
+The Docker stack reads its settings from a `.env` file next to `docker-compose.yml` (copy `.env.example`). It needs `POSTGRES_PASSWORD`; `run.cmd` creates the file with a random one if it's missing. Put AI keys and other options there too (`backend/.env` is only for the no-Docker setup, and Windows environment variables don't reach Docker inside WSL).
 
 Demo mode is on, so the app listens on this computer only. Keep the window open while you use it; if you close it instead of pressing a key, the next `run.cmd` or `run.cmd stop` cleans up.
 
 Elsewhere:
 
 ```bash
+cp .env.example .env              # then set POSTGRES_PASSWORD to a long random value
 DEMO_MODE=1 docker compose up --build
 docker compose exec backend python manage.py seed_demo
 # App: http://localhost:8080   ·   Emails: http://localhost:8025

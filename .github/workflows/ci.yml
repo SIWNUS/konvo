@@ -8,7 +8,7 @@ jobs:
     services:
       postgres:                                  # pgvector is needed by the semantic-search tests
         image: pgvector/pgvector:pg17
-        env: { POSTGRES_USER: konvo, POSTGRES_PASSWORD: konvo, POSTGRES_DB: konvo }
+        env: { POSTGRES_USER: konvo, POSTGRES_DB: konvo, POSTGRES_HOST_AUTH_METHOD: trust }  # throwaway CI database, no password
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U konvo" --health-interval 5s --health-retries 10
@@ -21,7 +21,7 @@ jobs:
         run: python -m pytest -q
       - name: Tests on Postgres + pgvector (includes semantic search and permission checks)
         run: python -m pytest -q
-        env: { TEST_DATABASE_URL: "postgres://konvo:konvo@localhost:5432/konvo" }
+        env: { TEST_DATABASE_URL: "postgres://konvo@localhost:5432/konvo" }
       - run: python manage.py makemigrations --check --dry-run
         env: { DEBUG: "1" }
 

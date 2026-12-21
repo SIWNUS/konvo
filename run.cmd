@@ -28,6 +28,11 @@ echo Docker is not available. Install Docker Desktop, or Docker inside the WSL d
 goto :fail
 
 :ready
+rem Docker reads the database password from .env. The first time, add a random one.
+findstr /b /c:"POSTGRES_PASSWORD=" .env >nul 2>&1
+if not errorlevel 1 goto :%ACTION%
+powershell -NoProfile -Command "$b = New-Object byte[] 24; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $p = [Convert]::ToBase64String($b).TrimEnd('=').Replace('+','-').Replace('/','_'); Add-Content -Path '.env' -Encoding ascii -Value ([Environment]::NewLine + 'POSTGRES_PASSWORD=' + $p)"
+if errorlevel 1 goto :fail
 goto :%ACTION%
 
 :start
